@@ -1,0 +1,74 @@
+[
+  {
+    "case": "shell_comparison",
+    "command": [
+      "C:\\Program Files\\Git\\bin\\bash.exe",
+      "process-demo.sh"
+    ],
+    "returncode": 0,
+    "stdout": "MINGW64_NT-10.0-19045\n5.3.15(2)-release\n\n[exec]\nbefore\nreplacement\ncaller-continues\n\n[wait]\nlast_command=0\nchild_exit=7\n",
+    "stderr": "",
+    "passed": true
+  },
+  {
+    "case": "compiler_version",
+    "command": [
+      "<USERPROFILE>\\AppData\\Local\\Temp\\opencode\\crypto-cygwin\\bin\\gcc.exe",
+      "--version"
+    ],
+    "returncode": 0,
+    "stdout": "gcc (GCC) 14.4.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+    "stderr": "",
+    "passed": true
+  },
+  {
+    "case": "compile",
+    "command": [
+      "<USERPROFILE>\\AppData\\Local\\Temp\\opencode\\crypto-cygwin\\bin\\gcc.exe",
+      "-std=c11",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "process-demo.c",
+      "-o",
+      "process-demo"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "passed": true
+  },
+  {
+    "case": "true",
+    "command": [
+      "./process-demo.exe",
+      "/bin/true"
+    ],
+    "returncode": null,
+    "stdout": "",
+    "stderr": "[WinError 2] 系统找不到指定的文件。",
+    "passed": false
+  },
+  {
+    "case": "false",
+    "command": [
+      "./process-demo.exe",
+      "/bin/false"
+    ],
+    "returncode": null,
+    "stdout": "",
+    "stderr": "[WinError 2] 系统找不到指定的文件。",
+    "passed": false
+  },
+  {
+    "case": "missing_program",
+    "command": [
+      "./process-demo.exe",
+      "./this-program-does-not-exist-week9"
+    ],
+    "returncode": null,
+    "stdout": "",
+    "stderr": "[WinError 2] 系统找不到指定的文件。",
+    "passed": false
+  }
+]

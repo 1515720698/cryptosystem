@@ -1,0 +1,70 @@
+Host: Windows-10-10.0.19045-SP0
+Python: 3.14.7
+
+[shell_comparison]
+$ 'C:\Program Files\Git\bin\bash.exe' process-demo.sh
+returncode=0
+stdout:
+MINGW64_NT-10.0-19045
+5.3.15(2)-release
+
+[exec]
+before
+replacement
+caller-continues
+
+[wait]
+last_command=0
+child_exit=7
+stderr:
+
+PASS
+
+[compiler_version]
+$ '<USERPROFILE>\AppData\Local\Temp\opencode\crypto-cygwin\bin\gcc.exe' --version
+returncode=0
+stdout:
+gcc (GCC) 14.4.0
+Copyright (C) 2024 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+stderr:
+
+PASS
+
+[compile]
+$ '<USERPROFILE>\AppData\Local\Temp\opencode\crypto-cygwin\bin\gcc.exe' -std=c11 -Wall -Wextra -Werror process-demo.c -o process-demo
+returncode=0
+stdout:
+stderr:
+
+PASS
+
+[true]
+$ '<USERPROFILE>\AppData\Local\Temp\week9-process-<TEMP_ID>\process-demo.exe' /bin/true
+returncode=0
+stdout:
+child_exit=0
+stderr:
+
+PASS
+
+[false]
+$ '<USERPROFILE>\AppData\Local\Temp\week9-process-<TEMP_ID>\process-demo.exe' /bin/false
+returncode=0
+stdout:
+child_exit=1
+stderr:
+
+PASS
+
+[missing_program]
+$ '<USERPROFILE>\AppData\Local\Temp\week9-process-<TEMP_ID>\process-demo.exe' ./this-program-does-not-exist-week9
+returncode=0
+stdout:
+child_exit=127
+stderr:
+execl: No such file or directory
+
+PASS
