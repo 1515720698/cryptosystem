@@ -1,0 +1,19 @@
+PRETTY_NAME="openEuler 24.03 (LTS)"
+x86_64
+gcc (GCC) 12.3.1 (openEuler 12.3.1-38.oe2403)
+git version 2.43.0
++ gcc -std=c11 -Wall -Wextra -Wpedantic -Werror main.c rtc.c -o rtc_test
++ file rtc_test
+rtc_test: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=5daa945c79bcc2ab1053ba937b6c8ec677bed170, for GNU/Linux 3.2.0, not stripped
++ ./rtc_test
+System local time: 16:41:05
+Read back: 16:41:04 (TIME = 0x8522)
+Minute read back: 28
+After setting student minute: 16:28:04 (TIME = 0x8382)
+Fixed example before minute update: 08:31:42 (TIME = 0x43F5)
+Fixed example after minute update: 08:28:42 (TIME = 0x4395)
+Fixed example after setting 43 seconds: 08:28:42 (TIME = 0x4395)
+All checks passed.
++ echo exit_code=0
+exit_code=0
++ set +x
