@@ -1,0 +1,18 @@
+[package]
+name = "cryptosystem-lab3-rust"
+version = "0.1.0"
+edition = "2021"
+authors = ["蔡贸俊 <20241328@besti.edu.cn>"]
+description = "《密码系统设计》实验三4-6学时：基于GmSSL底层C接口的Rust安全密码服务与密钥管理封装"
+
+[lib]
+name = "lab_crypto"
+path = "src/lib.rs"
+crate-type = ["lib", "staticlib", "cdylib"]
+
+[[bin]]
+name = "verify_rust"
+path = "src/main.rs"
+
+[dependencies]
+# 选用零依赖或标准库设计，确保在openEuler及各大Linux上开箱即用构建

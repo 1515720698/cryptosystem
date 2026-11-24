@@ -1,0 +1,7 @@
+ed45093 Add-random-IV-interface-and-OpenSSL-cross-check
+27598f4 Add-SM4-CBC-PKCS7-interfaces-and-reference-test
+61a5a49 Add-SM2-signature-and-encryption-interfaces
+c3f7cd4 Add-SM4-key-generation-import-and-destruction
+19fa099 Add-SM2-key-generation-public-export-and-destruction
+0c0694c Add-session-lifecycle-and-key-slot-layout
+5ff96a7 Add-SM3-digest-interface-and-known-answer-tests

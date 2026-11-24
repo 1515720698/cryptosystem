@@ -1,0 +1,30 @@
+VERSION="24.03 (LTS)"
+PRETTY_NAME="openEuler 24.03 (LTS)"
+x86_64
+gcc (GCC) 12.3.1 (openEuler 12.3.1-38.oe2403)
+GNU Make 4.4.1
+GmSSL 3.3.0-dev.1183
+OpenSSL 3.0.12 24 Oct 2023 (Library: OpenSSL 3.0.12 24 Oct 2023)
+mkdir -p build
+gcc -Iinclude -I/usr/local/include -std=c11 -O2 -Wall -Wextra -Wpedantic -Werror -L/usr/local/lib -Wl,-rpath,/usr/local/lib -o build/lab-test tests/test_lab.c src/session.c src/sm2.c src/sm2_keys.c src/sm3.c src/sm4.c src/sm4_keys.c -lgmssl
+build/lab-test: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=681846e6c82d70d775b14dd5b6ca15b391d2077b, for GNU/Linux 3.2.0, not stripped
+	libgmssl.so.3 => /usr/local/lib/libgmssl.so.3 (0x0000736214af8000)
+/root/GmSSL-src/src/sm2_sign.c:265:sm2_fast_verify():
+/root/GmSSL-src/src/sm2_sign.c:671:sm2_verify_finish():
+/root/GmSSL-src/src/sm2_enc.c:358:sm2_do_decrypt():
+/root/GmSSL-src/src/sm2_enc.c:527:sm2_decrypt():
+/root/GmSSL-src/src/sm2_enc.c:358:sm2_do_decrypt():
+/root/GmSSL-src/src/sm2_enc.c:527:sm2_decrypt():
+/root/GmSSL-src/src/sm4_cbc.c:78:sm4_cbc_padding_decrypt():
+SM3(abc): 66c7f0f462eeedd9d1f2d46bdc10e4e24167c4875cf2f7a2297da02b8f4ba8e0
+SM3 empty input, invalid input and short output: PASS
+SM2 generate/export (91-byte public DER)/destroy/reuse/session isolation: PASS
+SM2 sign/verify public-only/tampered-message rejection: PASS
+SM2 encrypt/decrypt, wrong-key, tampered-ciphertext, short output, deleted key: PASS
+SM4 import/generate/reject overwrite/destroy/reuse: PASS
+SM4-CBC(abc): 4301693c448c7da7cff13f84690f7dea
+SM4 random IV, round trip, padding, empty/max input, short output, deleted key: PASS
+All tests passed.
+OpenSSL SM3(abc): 66c7f0f462eeedd9d1f2d46bdc10e4e24167c4875cf2f7a2297da02b8f4ba8e0
+OpenSSL SM4-CBC(abc): 4301693c448c7da7cff13f84690f7dea
+OpenSSL SM3/SM4 cross-check: PASS
