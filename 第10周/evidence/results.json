@@ -1,0 +1,76 @@
+[
+  {
+    "case": "gcc_version",
+    "command": [
+      "gcc",
+      "--version"
+    ],
+    "returncode": 0,
+    "stdout": "gcc (GCC) 12.3.1 (openEuler 12.3.1-38.oe2403)\nCopyright (C) 2022 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+    "stderr": "",
+    "passed": true
+  },
+  {
+    "case": "compile_ipc_demo",
+    "command": [
+      "gcc",
+      "-std=c11",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "ipc_demo.c",
+      "-o",
+      "ipc_demo"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "passed": true
+  },
+  {
+    "case": "redirect_dup2",
+    "command": [
+      "/tmp/week10-ipc-n8w19kn3/ipc_demo",
+      "redirect",
+      "/tmp/week10-ipc-n8w19kn3/redirect_out.txt",
+      "week10-dup2-ok"
+    ],
+    "returncode": 0,
+    "stdout": "parent_stdout_before_fork=console opened_fd=3\nparent_stdout_after_wait=console child_exit=0\n",
+    "stderr": "",
+    "passed": true
+  },
+  {
+    "case": "pipe_normal_eof",
+    "command": [
+      "/tmp/week10-ipc-n8w19kn3/ipc_demo",
+      "pipe-ok"
+    ],
+    "returncode": 0,
+    "stdout": "keep_write_open=0 bytes=18 eof_seen=1 alarm_interrupted=0 child_exit=0\nreceived:\nmsg1:SM3\nmsg2:SM4\n",
+    "stderr": "",
+    "passed": true
+  },
+  {
+    "case": "pipe_missing_close_hang_detected",
+    "command": [
+      "/tmp/week10-ipc-n8w19kn3/ipc_demo",
+      "pipe-leak"
+    ],
+    "returncode": 0,
+    "stdout": "keep_write_open=1 bytes=18 eof_seen=0 alarm_interrupted=1 child_exit=0\nreceived:\nmsg1:SM3\nmsg2:SM4\n",
+    "stderr": "",
+    "passed": true
+  },
+  {
+    "case": "signal_sigaction_alarm",
+    "command": [
+      "/tmp/week10-ipc-n8w19kn3/ipc_demo",
+      "signal"
+    ],
+    "returncode": 0,
+    "stdout": "after_raise got_usr1=1\nafter_alarm got_alarm=1\n",
+    "stderr": "",
+    "passed": true
+  }
+]
