@@ -1,0 +1,14 @@
+﻿$ python code/socket_demo.py
+Windows-10-10.0.19045-SP0 | Python 3.14.7
+listener=('127.0.0.1', 15502)
+listener_fd=684 session_a_fd=584
+recv -> b'Hel'
+step 1: lines=[] pending=b'Hel'
+recv -> b'lo\nBye\n'
+step 2: lines=[bytearray(b'Hello'), bytearray(b'Bye')] pending=b''
+tcp_framing: PASS
+client_a_after_session_close=b''
+same_listener_fd=684 session_b_accepted
+recv -> b'OK\n'
+listener_stays_open: PASS
+exit=0
