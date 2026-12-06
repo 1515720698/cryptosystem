@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>商用密码电子公文交换系统 · BESTI</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Login View -->
+  <div id="login-view" class="login-wrapper">
+    <div class="login-topbar">
+      <div class="login-topbar-inner">
+        <span class="brand-mark">BESTI</span>
+        <span>北京电子科技学院 · 商用密码电子公文交换系统</span>
+      </div>
+    </div>
+
+    <div class="login-stage">
+      <div class="login-card">
+        <div class="login-header">
+          <div class="emblem">密</div>
+          <div>
+            <h1>电子公文交换与安全管理平台</h1>
+            <p>基于 SM2 / SM3 / SM4 国密算法与三员分立体系（B/S 架构）</p>
+          </div>
+        </div>
+
+        <form id="login-form" class="form-stack">
+          <label>
+            <span>用户账号</span>
+            <input id="login-username" type="text" placeholder="请输入用户名" required autocomplete="username" />
+          </label>
+          <label>
+            <span>登录口令（服务端加盐 SM3 校验）</span>
+            <input id="login-password" type="password" placeholder="请输入口令" required autocomplete="current-password" />
+          </label>
+          <button type="submit" class="btn btn-primary btn-block">安全登录</button>
+          <div id="login-error" class="alert alert-error hidden"></div>
+        </form>
+
+        <div class="quick-accounts">
+          <div class="quick-title">内置角色演示账号（点击快速填入）：</div>
+          <div class="quick-grid">
+            <button type="button" class="chip" data-u="operator1" data-p="Operator@2026">操作员1（李科员）</button>
+            <button type="button" class="chip" data-u="reviewer1" data-p="Reviewer@2026">审核员（张科长）</button>
+            <button type="button" class="chip" data-u="operator2" data-p="Operator@2026">操作员2（王科员）</button>
+            <button type="button" class="chip" data-u="sysadmin" data-p="SysAdmin@2026">系统管理员</button>
+            <button type="button" class="chip" data-u="secadmin" data-p="SecAdmin@2026">安全保密管理员</button>
+            <button type="button" class="chip" data-u="auditadmin" data-p="AuditAdmin@2026">安全审计员</button>
+          </div>
+        </div>
+
+        <div id="engine-banner" class="engine-banner">正在探测国密密码模块...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- App Workspace (BESTI / Inspur Red Portal Style) -->
+  <div id="app-view" class="portal-shell hidden">
+    <!-- Layer 1: Red Top Navigation Header -->
+    <header class="gw-header">
+      <div class="gw-header-left">
+        <button id="launchpad-btn" type="button" class="gw-launchpad-btn" title="我的应用">
+          <span class="grid-dots"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        </button>
+        <div class="gw-brand">
+          <span class="gw-brand-logo">BESTI</span>
+          <span class="gw-brand-title">商用密码电子公文交换系统</span>
+        </div>
+      </div>
+
+      <div class="gw-header-right">
+        <span id="sidebar-engine" class="gw-header-meta" title="商用密码模块状态"></span>
+        <span class="gw-header-divider"></span>
+        <button id="header-home-btn" type="button" class="gw-header-tool" title="返回工作台首页">首页</button>
+        <span class="gw-header-divider"></span>
+        <div class="gw-user-pill">
+          <span id="header-avatar" class="gw-avatar-sm">密</span>
+          <span id="user-info" class="gw-user-name"></span>
+          <span id="user-badge" class="gw-role-tag"></span>
+        </div>
+        <button id="logout-btn" type="button" class="gw-header-logout">退出登录</button>
+      </div>
+    </header>
+
+    <!-- Launchpad App Drawer -->
+    <div id="launchpad-panel" class="launchpad-panel hidden">
+      <div class="launchpad-header">
+        <div class="launchpad-title">我的应用 · 已授权模块</div>
+        <button id="launchpad-close" type="button" class="btn btn-ghost btn-sm">收起</button>
+      </div>
+      <div id="launchpad-grid" class="launchpad-grid"></div>
+    </div>
+
+    <!-- Layer 2: Multi-Tab Strip (#EBEEF4) -->
+    <div class="tabset-bar">
+      <nav id="nav-menu" class="tabset-list"></nav>
+      <div class="tabset-right">
+        <span id="page-title" class="tabset-indicator">工作台首页</span>
+      </div>
+    </div>
+
+    <!-- Layer 3: Main Workarea -->
+    <main id="content-area" class="workarea"></main>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title">详情</h3>
+        <button id="modal-close" class="btn btn-ghost btn-sm">关闭</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
