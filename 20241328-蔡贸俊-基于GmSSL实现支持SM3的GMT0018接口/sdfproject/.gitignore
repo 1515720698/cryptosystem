@@ -1,0 +1,5 @@
+*.o
+*.swp
+bin/test
+libs/*.so*
+bin/
