@@ -1,0 +1,18 @@
+﻿python.exe : test_01_golden_rule_password_and_key_not_plaintext_in_db (__main__.EdocE2ETest.test_01_golden_rule_passwor
+d_and_key_not_plaintext_in_db) ... ok
+At line:9 char:1
++ & $py "$repo\tests\test_e2e.py" 2>&1 | Out-File -Encoding utf8 "$repo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_01_golden_...t_in_db) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_02_three_admin_separation (__main__.EdocE2ETest.test_02_three_admin_separation) ... ok
+test_03_full_document_exchange_and_tamper_detection (__main__.EdocE2ETest.test_03_full_document_exchange_and_tamper_det
+ection) ... ok
+test_04_key_lifecycle_and_audit_chain (__main__.EdocE2ETest.test_04_key_lifecycle_and_audit_chain) ... ok
+test_05_tamper_detection (__main__.EdocE2ETest.test_05_tamper_detection) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 8.850s
+
+OK
