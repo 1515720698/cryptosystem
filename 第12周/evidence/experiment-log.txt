@@ -1,0 +1,87 @@
+=== Environment ===
+gcc.exe (x86_64-posix-seh-rev0, Built by MinGW-W64 project) 11.5.0
+
+=== 1. Reproducing Head First C p.515 (long) -> (void*) warning on Windows 64-bit ===
+$ gcc -Wall -Wextra code/long_cast_warn.c -lpthread -o code/long_cast_warn.exe
+code/long_cast_warn.c: In function 'do_stuff':
+code/long_cast_warn.c:6:22: warning: cast from pointer to integer of different size [-Wpointer-to-int-cast]
+    6 |     long thread_no = (long)param;
+      |                      ^
+code/long_cast_warn.c:8:12: warning: cast to pointer from integer of different size [-Wint-to-pointer-cast]
+    8 |     return (void *)(thread_no + 1);
+      |            ^
+code/long_cast_warn.c: In function 'main':
+code/long_cast_warn.c:14:40: warning: cast to pointer from integer of different size [-Wint-to-pointer-cast]
+   14 |     pthread_create(&t, NULL, do_stuff, (void *)n);
+      |                                        ^
+code/long_cast_warn.c:17:30: warning: cast from pointer to integer of different size [-Wpointer-to-int-cast]
+   17 |     printf("Returned %ld\n", (long)res);
+      |                              ^
+
+=== 2. Compiling portable intptr_t + mutex demo ===
+$ gcc -Wall -Wextra -O2 code/threads_demo.c -lpthread -o code/threads_demo.exe
+(exit=0) 
+
+=== 3. Running code/threads_demo.exe ===
+=== 1. Unsynchronized Race Condition Demo ===
+[Unsafe Run 1] final beers = 126992 (expected 0), elapsed = 1.86 ms
+[Unsafe Run 2] final beers = 216419 (expected 0), elapsed = 1.19 ms
+[Unsafe Run 3] final beers = 265110 (expected 0), elapsed = 0.99 ms
+
+=== 2A. Coarse-Grained Mutex (Version A) ===
+  [Coarse] snapshot=1900000
+  [Coarse] snapshot=1800000
+  [Coarse] snapshot=1700000
+  [Coarse] snapshot=1600000
+  [Coarse] snapshot=1500000
+  [Coarse] snapshot=1400000
+  [Coarse] snapshot=1300000
+  [Coarse] snapshot=1200000
+  [Coarse] snapshot=1100000
+  [Coarse] snapshot=1000000
+  [Coarse] snapshot=900000
+  [Coarse] snapshot=800000
+  [Coarse] snapshot=700000
+  [Coarse] snapshot=600000
+  [Coarse] snapshot=500000
+  [Coarse] snapshot=400000
+  [Coarse] snapshot=300000
+  [Coarse] snapshot=200000
+  [Coarse] snapshot=100000
+  [Coarse] snapshot=0
+[Coarse Mutex] final beers = 0 (expected 0), elapsed = 0.68 ms
+
+=== 2B. Fine-Grained Mutex (Version B) ===
+  [Fine]   snapshot=330916
+  [Fine]   snapshot=230721
+  [Fine]   snapshot=226498
+  [Fine]   snapshot=187826
+  [Fine]   snapshot=179942
+  [Fine]   snapshot=100624
+  [Fine]   snapshot=84813
+  [Fine]   snapshot=81431
+  [Fine]   snapshot=64134
+  [Fine]   snapshot=44896
+  [Fine]   snapshot=31760
+  [Fine]   snapshot=29108
+  [Fine]   snapshot=22143
+  [Fine]   snapshot=16485
+  [Fine]   snapshot=14156
+  [Fine]   snapshot=2823
+  [Fine]   snapshot=1109
+  [Fine]   snapshot=825
+  [Fine]   snapshot=317
+  [Fine]   snapshot=0
+[Fine Mutex] final beers = 0 (expected 0), elapsed = 72.06 ms
+Speed ratio (Fine / Coarse) = 105.64x
+
+=== 3. Portable intptr_t Argument & Return Value ===
+  thread_id=0 (sizeof(long)=4, sizeof(void*)=8, sizeof(intptr_t)=8)
+  thread_id=1 (sizeof(long)=4, sizeof(void*)=8, sizeof(intptr_t)=8)
+  thread_id=2 (sizeof(long)=4, sizeof(void*)=8, sizeof(intptr_t)=8)
+  joined thread 0 -> returned 100
+  joined thread 1 -> returned 101
+  joined thread 2 -> returned 102
+
+=== 4. Deadlock-Free Ordered Locking ===
+  account_a=1000, account_b=1000, sum=2000 (expected 2000)
